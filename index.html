@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TypeSprint is a local prototype points typing game.">
+  <title>TypeSprint — Prototype Points</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">LOCAL-ONLY MVP</p>
+      <h1>TypeSprint</h1>
+      <p class="subtitle">Thirty seconds. One clean run. Earn prototype points for practice.</p>
+    </header>
+
+    <section class="notice" aria-label="Prototype points notice">
+      <strong>Prototype points only.</strong> They are not cash, not a payout, have no monetary value, and cannot be transferred or redeemed.
+    </section>
+
+    <section class="dashboard" aria-label="Progress dashboard">
+      <div><span>Prototype points</span><strong id="pointsBalance">0</strong></div>
+      <div><span>Today’s rounds</span><strong id="dailyRemaining">5 left</strong></div>
+      <div><span>Best WPM</span><strong id="bestWpm">—</strong></div>
+    </section>
+
+    <section class="game-card" aria-label="Typing round">
+      <div class="round-header">
+        <span id="roundStatus" role="status">Ready when you are</span>
+        <time id="timer" aria-label="Time remaining">00:30</time>
+      </div>
+      <p id="prompt" class="prompt" aria-live="polite">Press Start to receive a prompt.</p>
+      <label for="typingInput">Type the prompt exactly</label>
+      <textarea id="typingInput" rows="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled placeholder="Your typing begins here…"></textarea>
+      <div class="actions">
+        <button id="startButton" type="button">Start 30-second round</button>
+        <button id="resetDataButton" class="secondary" type="button">Reset local prototype data</button>
+      </div>
+      <p class="guardrail">Paste is disabled during a round. This local baseline also pauses/ends runs that lose page visibility and ignores synthetic input. It is not fraud prevention or a payout system.</p>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <h2>Round complete</h2>
+      <div class="score-grid">
+        <div><span>WPM</span><strong id="resultWpm">0</strong></div>
+        <div><span>Accuracy</span><strong id="resultAccuracy">0%</strong></div>
+        <div><span>Points earned</span><strong id="resultPoints">0</strong></div>
+      </div>
+      <p id="resultNote"></p>
+    </section>
+
+    <section class="rules">
+      <h2>Prototype rules</h2>
+      <ul>
+        <li>One 30-second timed round per attempt; maximum five completed rounds per local calendar day.</li>
+        <li>Points use speed and accuracy, capped at 50 points per round.</li>
+        <li>Scores are stored only in this browser’s local storage. Clearing site data clears them.</li>
+        <li>No account, payment method, withdrawal flow, or real-world value exists in this MVP.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
